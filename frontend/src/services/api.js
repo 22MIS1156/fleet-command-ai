@@ -3,9 +3,22 @@
  * Connects React frontend seamlessly with FastAPI backend.
  */
 
-const API_BASE = '/api';
+import { getStaticDemoResponse } from './staticDemoFallback';
+
+export function getApiBase() {
+  const custom = typeof window !== 'undefined' ? localStorage.getItem('fleet_api_base') : null;
+  if (custom) return custom.replace(/\/+$/, '');
+  return (import.meta?.env?.VITE_API_BASE || '/api').replace(/\/+$/, '');
+}
+
+export function isStaticPreviewHost() {
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname || '';
+  return host.endsWith('github.io') || localStorage.getItem('fleet_demo_mode') === '1';
+}
 
 async function request(endpoint, options = {}) {
+  const API_BASE = getApiBase();
   const token = localStorage.getItem('fleet_token');
   const headers = {
     ...(options.headers || {})
@@ -16,26 +29,39 @@ async function request(endpoint, options = {}) {
   }
 
   // Handle FormData vs JSON
-  if (options.body && !(options.body instanceof FormData)) {
+  const fetchOptions = { ...options, headers };
+  if (fetchOptions.body && !(fetchOptions.body instanceof FormData) && typeof fetchOptions.body !== 'string') {
     headers['Content-Type'] = 'application/json';
-    options.body = JSON.stringify(options.body);
+    fetchOptions.body = JSON.stringify(fetchOptions.body);
   }
 
-  const response = await fetch(`${API_BASE}${endpoint}`, {
-    ...options,
-    headers
-  });
-
-  if (!response.ok) {
-    let errorMsg = `HTTP Error ${response.status}`;
-    try {
-      const errData = await response.json();
-      errorMsg = errData.detail || errorMsg;
-    } catch (_) {}
-    throw new Error(errorMsg);
+  // When deployed on GitHub Pages without a separate backend URL configured, use the static showcase dataset
+  const hasCustomBackend = Boolean(localStorage.getItem('fleet_api_base') || import.meta?.env?.VITE_API_BASE);
+  if (isStaticPreviewHost() && !hasCustomBackend) {
+    window.dispatchEvent(new CustomEvent('fleet-static-preview', { detail: true }));
+    return getStaticDemoResponse(endpoint, fetchOptions);
   }
 
-  return response.json();
+  try {
+    const response = await fetch(`${API_BASE}${endpoint}`, fetchOptions);
+
+    if (!response.ok) {
+      let errorMsg = `HTTP Error ${response.status}`;
+      try {
+        const errData = await response.json();
+        errorMsg = errData.detail || errorMsg;
+      } catch (_) {}
+      throw new Error(errorMsg);
+    }
+
+    return response.json();
+  } catch (err) {
+    if (isStaticPreviewHost()) {
+      window.dispatchEvent(new CustomEvent('fleet-static-preview', { detail: true }));
+      return getStaticDemoResponse(endpoint, fetchOptions);
+    }
+    throw err;
+  }
 }
 
 export const api = {

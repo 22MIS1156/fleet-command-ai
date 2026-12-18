@@ -1,6 +1,11 @@
 # Fleet Command AI
 ## AI-Based Bus Tyre Failure Prediction, Live Optical Inspection, Route Risk Analysis & Automated Multi-Depot Operations Platform
 
+🌐 **Live GitHub Pages Showcase**: https://22mis1156.github.io/fleet-command-ai/  
+📦 **GitHub Repository**: https://github.com/22MIS1156/fleet-command-ai
+
+> *Note on GitHub Pages*: GitHub Pages hosts the static React frontend preview (interactive showcase telemetry + OpenStreetMap route map + backend URL connector). For live PyTorch CV inference, XGBoost/LightGBM predictions, and SQLite persistence, run the FastAPI server locally (`uvicorn backend.app.main:app --port 8000`) or deploy the container using [Dockerfile](Dockerfile) / [render.yaml](render.yaml).
+
 **Fleet Command AI** is a full-stack predictive tyre safety, computer vision inspection, vehicle behaviour analytics, and closed-loop multi-depot logistics platform built for commercial passenger bus fleets. It combines pure PyTorch deep learning (`TyreFastResNet`), an ensemble of 6 tabular predictive maintenance models (`XGBoost`, `LightGBM`, `Random Forest`), OpenCV calibrated optical tread measurement, zero-API-key OpenStreetMap corridor routing, and automated nearby depot replenishment to prevent highway tyre blowouts and eliminate avoidable breakdowns.
 
 ---

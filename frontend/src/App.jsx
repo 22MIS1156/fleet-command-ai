@@ -38,6 +38,7 @@ export default function App() {
   // Gemini AI Assistant drawer state
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
   const [assistantContext, setAssistantContext] = useState(null);
+  const [isStaticPreview, setIsStaticPreview] = useState(false);
 
   const openAssistantWithContext = (context = null) => {
     if (context) setAssistantContext(context);
@@ -45,10 +46,15 @@ export default function App() {
   };
 
   useEffect(() => {
+    const onStatic = () => setIsStaticPreview(true);
+    window.addEventListener('fleet-static-preview', onStatic);
     fetchInitialContext();
     // Poll notifications every 30 seconds
     const interval = setInterval(refreshNotifications, 30000);
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('fleet-static-preview', onStatic);
+    };
   }, []);
 
   const fetchInitialContext = async () => {
@@ -193,6 +199,26 @@ export default function App() {
 
         {/* Page View Viewport */}
         <main className="ml-64 p-6 flex-1 max-w-[1700px] w-full mx-auto">
+          {isStaticPreview && (
+            <div className="mb-4 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs flex flex-wrap items-center justify-between gap-2">
+              <span>
+                <strong>GitHub Pages Static Preview Mode:</strong> Displaying interactive demo fleet data because GitHub Pages hosts static frontend assets only. Connect a FastAPI backend URL or run <code className="bg-slate-900 px-1.5 py-0.5 rounded">uvicorn backend.app.main:app</code> locally on port 8000 for live PyTorch/XGBoost inference.
+              </span>
+              <button
+                onClick={() => {
+                  const url = prompt('Enter live FastAPI backend base URL (e.g. https://your-app.onrender.com/api) or leave blank for static preview:', localStorage.getItem('fleet_api_base') || '');
+                  if (url !== null) {
+                    if (url.trim()) localStorage.setItem('fleet_api_base', url.trim());
+                    else localStorage.removeItem('fleet_api_base');
+                    window.location.reload();
+                  }
+                }}
+                className="px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-100 font-semibold shrink-0"
+              >
+                Connect Backend URL
+              </button>
+            </div>
+          )}
           {renderActivePage()}
         </main>
       </div>
