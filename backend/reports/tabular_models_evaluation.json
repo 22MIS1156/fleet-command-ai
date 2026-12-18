@@ -1,0 +1,192 @@
+{
+  "dataset_rows": 30000,
+  "train_rows": 22322,
+  "test_rows": 7678,
+  "feature_count": 51,
+  "features": [
+    "bus_type",
+    "tire_position",
+    "tire_brand",
+    "bus_age_months",
+    "tire_age_months",
+    "total_distance_km",
+    "tread_depth_mm",
+    "pressure_ratio",
+    "tire_temperature",
+    "temperature_ratio",
+    "patch_count",
+    "largest_patch_size_mm",
+    "suspension_health",
+    "alignment_error",
+    "balancing_score",
+    "passenger_load",
+    "vehicle_speed",
+    "avg_daily_distance",
+    "harsh_braking_score",
+    "aggressive_turning_score",
+    "road_roughness_index",
+    "road_type",
+    "weather",
+    "rainfall_mm",
+    "ambient_temp",
+    "vibration_level",
+    "air_leakage_rate",
+    "fuel_efficiency",
+    "last_rotation_distance",
+    "days_since_rotation",
+    "days_since_maintenance",
+    "rotations_done",
+    "last_road_wear",
+    "avg_brakes_per_trip",
+    "braking_intensity_score",
+    "source",
+    "destination",
+    "pressure_stability_index",
+    "heat_stress_score",
+    "patch_severity_score",
+    "suspension_impact_score",
+    "driver_stress_index",
+    "road_severity_index",
+    "tire_fatigue_index",
+    "load_stress_ratio",
+    "speed_stress_index",
+    "braking_stress_index",
+    "rotation_required",
+    "safe_passenger_capacity",
+    "trip_distance_km",
+    "trip_duration_hours"
+  ],
+  "models": {
+    "health_classifier": {
+      "algorithm": "LightGBM Classifier",
+      "classes": [
+        "Critical",
+        "Excellent",
+        "Fair",
+        "Good",
+        "Poor"
+      ],
+      "accuracy": 0.7943,
+      "weighted_f1": 0.7924
+    },
+    "burst_risk_predictor": {
+      "algorithm": "XGBoost Classifier",
+      "accuracy": 0.9631,
+      "precision": 0.9067,
+      "recall": 0.8973,
+      "f1_score": 0.902,
+      "roc_auc": 0.9924,
+      "confusion_matrix": [
+        [
+          6093,
+          134
+        ],
+        [
+          149,
+          1302
+        ]
+      ]
+    },
+    "rul_regressor": {
+      "algorithm": "LightGBM Regressor",
+      "mae_km": 4149.64,
+      "rmse_km": 5203.93,
+      "r2_score": 0.8571
+    },
+    "root_cause_classifier": {
+      "algorithm": "Random Forest Classifier",
+      "classes": [
+        "Aggressive Driving",
+        "Heat Damage",
+        "Leakage",
+        "Misalignment",
+        "Over Inflation",
+        "Overloading",
+        "Patch Fatigue",
+        "Poor Suspension",
+        "Rough Road",
+        "Under Inflation"
+      ],
+      "accuracy": 0.9344,
+      "weighted_f1": 0.9287
+    },
+    "maintenance_priority_classifier": {
+      "algorithm": "LightGBM Classifier",
+      "classes": [
+        "High",
+        "Low",
+        "Medium",
+        "Urgent"
+      ],
+      "accuracy": 0.8599,
+      "weighted_f1": 0.861
+    },
+    "wear_rate_regressor": {
+      "algorithm": "Random Forest Regressor",
+      "mae": 0.0032,
+      "r2_score": 0.9939
+    }
+  },
+  "burst_risk_top_features": [
+    {
+      "feature": "safe_passenger_capacity",
+      "importance": 3.9676
+    },
+    {
+      "feature": "tread_depth_mm",
+      "importance": 0.948
+    },
+    {
+      "feature": "heat_stress_score",
+      "importance": 0.3733
+    },
+    {
+      "feature": "air_leakage_rate",
+      "importance": 0.263
+    },
+    {
+      "feature": "pressure_ratio",
+      "importance": 0.199
+    },
+    {
+      "feature": "patch_count",
+      "importance": 0.1974
+    },
+    {
+      "feature": "tire_fatigue_index",
+      "importance": 0.1687
+    },
+    {
+      "feature": "passenger_load",
+      "importance": 0.1552
+    },
+    {
+      "feature": "last_rotation_distance",
+      "importance": 0.1302
+    },
+    {
+      "feature": "patch_severity_score",
+      "importance": 0.1121
+    },
+    {
+      "feature": "pressure_stability_index",
+      "importance": 0.1039
+    },
+    {
+      "feature": "road_severity_index",
+      "importance": 0.0849
+    },
+    {
+      "feature": "driver_stress_index",
+      "importance": 0.0699
+    },
+    {
+      "feature": "aggressive_turning_score",
+      "importance": 0.0535
+    },
+    {
+      "feature": "suspension_impact_score",
+      "importance": 0.05
+    }
+  ]
+}

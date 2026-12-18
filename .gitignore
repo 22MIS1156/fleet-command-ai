@@ -1,0 +1,63 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Node / Frontend dependencies
+frontend/node_modules/
+node_modules/
+
+# Large raw training image dataset (~2.8 GB - split manifest preserved in backend/data/image_splits.json)
+Digital images of defective and good condition tyres/
+
+# Runtime SQLite databases (auto-created and seeded on startup)
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime uploaded inspection artifacts (keep directory structure)
+backend/uploads/heatmaps/*
+backend/uploads/inspections/*
+backend/uploads/videos/*
+!backend/uploads/**/.gitkeep
+
+# Temporary Office lock files, backups, and scratch scripts
+~$*
+/*_ORIGINAL_BACKUP.docx
+/test_doc.docx
+/test_table_borders.*
+/extracted_images/
+/check_*.py
+/inspect_*.py
+/dump_*.py
+/map_figures.py
+/fix_*.py
+/update_table0.py
+/verify_*.py
+/rebuild_perfect_report.py
+/execute_report_update.py
+/generate_perfect_figures.py
+/generate_report_figures.py
+/test_bytesio.py
+/test_copy.py
+/test_cv_fast.py
+/test_docx_insert.py
+/test_journey_engine_run.py
+/test_multi_trip_dist.py
+/test_screenshot.py
+/test_table_borders.py
+/create_sample_video.py
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

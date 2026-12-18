@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+frontend/node_modules
+Digital images of defective and good condition tyres
+*.db
+*.docx
+extracted_images
+figures
+__pycache__
+backend/uploads/heatmaps/*
+backend/uploads/inspections/*
+backend/uploads/videos/*
+sample_tyre_inspection.mp4

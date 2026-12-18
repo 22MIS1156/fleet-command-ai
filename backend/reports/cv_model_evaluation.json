@@ -1,0 +1,181 @@
+{
+  "model_name": "TyreFastResNet",
+  "model_version": "1.0.0",
+  "architecture": "FastResNet-PyTorch",
+  "input_shape": [
+    3,
+    160,
+    160
+  ],
+  "training_timestamp": "2026-11-04T02:47:47.837861",
+  "training_duration_seconds": 305.81,
+  "best_epoch": 11,
+  "classes": [
+    "good",
+    "defective"
+  ],
+  "class_mapping": {
+    "0": "good",
+    "1": "defective"
+  },
+  "test_metrics": {
+    "accuracy": 0.8643,
+    "precision": 0.8824,
+    "recall": 0.871,
+    "f1_score": 0.8766,
+    "roc_auc": 0.9447,
+    "confusion_matrix": {
+      "true_negative": 107,
+      "false_positive": 18,
+      "false_negative": 20,
+      "true_positive": 135
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6694,
+      "train_acc": 0.6217,
+      "train_f1": 0.649,
+      "val_loss": 0.9133,
+      "val_acc": 0.6655,
+      "val_precision": 0.7521,
+      "val_recall": 0.5909,
+      "val_f1": 0.6618,
+      "lr": 0.00059
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6055,
+      "train_acc": 0.6941,
+      "train_f1": 0.7352,
+      "val_loss": 0.5323,
+      "val_acc": 0.7698,
+      "val_precision": 0.7778,
+      "val_recall": 0.8182,
+      "val_f1": 0.7975,
+      "lr": 0.00056
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5904,
+      "train_acc": 0.6864,
+      "train_f1": 0.7187,
+      "val_loss": 0.5372,
+      "val_acc": 0.7194,
+      "val_precision": 0.7289,
+      "val_recall": 0.7857,
+      "val_f1": 0.7562,
+      "lr": 0.000514
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.55,
+      "train_acc": 0.7188,
+      "train_f1": 0.7417,
+      "val_loss": 0.5126,
+      "val_acc": 0.7806,
+      "val_precision": 0.7962,
+      "val_recall": 0.8117,
+      "val_f1": 0.8039,
+      "lr": 0.000453
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5397,
+      "train_acc": 0.7427,
+      "train_f1": 0.7728,
+      "val_loss": 0.4402,
+      "val_acc": 0.8022,
+      "val_precision": 0.8153,
+      "val_recall": 0.8312,
+      "val_f1": 0.8232,
+      "lr": 0.000381
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.4868,
+      "train_acc": 0.7527,
+      "train_f1": 0.7754,
+      "val_loss": 0.4926,
+      "val_acc": 0.7842,
+      "val_precision": 0.7554,
+      "val_recall": 0.9026,
+      "val_f1": 0.8225,
+      "lr": 0.000305
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.4732,
+      "train_acc": 0.7681,
+      "train_f1": 0.7836,
+      "val_loss": 0.5986,
+      "val_acc": 0.6079,
+      "val_precision": 0.732,
+      "val_recall": 0.461,
+      "val_f1": 0.5657,
+      "lr": 0.000229
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.4624,
+      "train_acc": 0.7766,
+      "train_f1": 0.7926,
+      "val_loss": 0.3612,
+      "val_acc": 0.8525,
+      "val_precision": 0.8951,
+      "val_recall": 0.8312,
+      "val_f1": 0.862,
+      "lr": 0.000158
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.416,
+      "train_acc": 0.802,
+      "train_f1": 0.8123,
+      "val_loss": 0.3722,
+      "val_acc": 0.8309,
+      "val_precision": 0.9573,
+      "val_recall": 0.7273,
+      "val_f1": 0.8266,
+      "lr": 9.6e-05
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.37,
+      "train_acc": 0.8421,
+      "train_f1": 0.8539,
+      "val_loss": 0.3115,
+      "val_acc": 0.8561,
+      "val_precision": 0.913,
+      "val_recall": 0.8182,
+      "val_f1": 0.863,
+      "lr": 5e-05
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.3501,
+      "train_acc": 0.8436,
+      "train_f1": 0.8541,
+      "val_loss": 0.2913,
+      "val_acc": 0.8813,
+      "val_precision": 0.8903,
+      "val_recall": 0.8961,
+      "val_f1": 0.8932,
+      "lr": 2e-05
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.3264,
+      "train_acc": 0.8482,
+      "train_f1": 0.8588,
+      "val_loss": 0.2996,
+      "val_acc": 0.8597,
+      "val_precision": 0.9259,
+      "val_recall": 0.8117,
+      "val_f1": 0.8651,
+      "lr": 1e-05
+    }
+  ],
+  "checkpoint_path": "backend/trained_models/cv_model/best_tyre_model.pt"
+}

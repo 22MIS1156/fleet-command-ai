@@ -1,0 +1,39 @@
+{
+  "total_images": 1856,
+  "class_counts": {
+    "defective": 1028,
+    "good": 828
+  },
+  "class_proportions": {
+    "defective": 0.5539,
+    "good": 0.4461
+  },
+  "split_counts": {
+    "train": {
+      "total": 1298,
+      "defective": 719,
+      "good": 579
+    },
+    "val": {
+      "total": 278,
+      "defective": 154,
+      "good": 124
+    },
+    "test": {
+      "total": 280,
+      "defective": 155,
+      "good": 125
+    }
+  },
+  "dimensions": {
+    "min_width": 224,
+    "max_width": 4032,
+    "avg_width": 2211.4,
+    "min_height": 224,
+    "max_height": 4608,
+    "avg_height": 2014.7
+  },
+  "duplicate_count": 28,
+  "invalid_count": 0,
+  "status": "VALIDATED"
+}
